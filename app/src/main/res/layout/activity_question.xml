@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    >
 
     <LinearLayout
         android:id="@+id/question_header"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1.25"
+        android:layout_gravity="center"
+        android:gravity="center"
         android:orientation="horizontal"
         >
         <ProgressBar
@@ -14,7 +19,6 @@
             style="@style/Widget.AppCompat.ProgressBar.Horizontal"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
             android:layout_marginStart="20dp"
             android:layout_marginEnd="10dp"
             />
@@ -64,21 +68,22 @@
     <TextView
         android:id="@+id/question_label"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/question_header"
-        android:layout_centerHorizontal="true"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center"
+        android:gravity="center"
         android:layout_marginTop="20dp"
         android:text="Question:"
-        android:textSize="30dp"
+        android:textSize="30sp"
         />
 
     <TextView
         android:id="@+id/question_tv"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/question_label"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="40dp"
+        android:layout_height="0dp"
+        android:layout_weight="4"
+        android:layout_gravity="center"
+        android:gravity="center"
         android:text="12 x 13"
         android:textSize="100sp"
         />
@@ -86,47 +91,36 @@
     <TextView
         android:id="@+id/answer_label"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/question_tv"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="40dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:layout_marginTop="20dp"
         android:text="Your Answer:"
-        android:textSize="30dp"
+        android:textSize="30sp"
         />
 
     <EditText
         android:id="@+id/answer_et"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/answer_label"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="40dp"
-        android:textSize="30dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:textSize="30sp"
         android:hint="Enter your answer here"
         />
 
     <TextView
-        android:id="@+id/correct"
+        android:id="@+id/correctness"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/answer_et"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="40dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:layout_marginTop="20dp"
         android:text="Correct!"
         android:textColor="#409e4c"
-        android:textSize="30sp"
-        android:visibility="invisible"
-        />
-
-    <TextView
-        android:id="@+id/incorrect"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/answer_et"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="40dp"
-        android:text="Incorrect, Try Again."
-        android:textColor="#FF0000"
         android:textSize="30sp"
         android:visibility="invisible"
         />
@@ -134,13 +128,15 @@
     <LinearLayout
         android:id="@+id/ad_view"
         android:layout_width="match_parent"
-        android:layout_height="75dp"
-        android:layout_below="@id/incorrect"
-        android:layout_marginTop="75dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:layout_marginTop="20dp"
         android:orientation="horizontal"
         android:background="#FCCC"
         />
 
 
 
-</RelativeLayout>
+</LinearLayout>

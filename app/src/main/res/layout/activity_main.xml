@@ -1,41 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    tools:context=".MainActivity"
+    android:orientation="vertical"
+    >
 
     <TextView
         android:id="@+id/welcome"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="45dp"
+        android:layout_height="0dp"
+        android:layout_weight="2.5"
+        android:layout_gravity="center"
+        android:gravity="center"
         android:text="Welcome to the \nQuick Math \nGame!"
-        android:textSize="36sp"
+        android:textSize="40sp"
         android:textStyle="bold"
         android:textAlignment="center"
+        android:layout_marginTop="20dp"
         />
 
     <TextView
         android:id="@+id/username_label"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/welcome"
-        android:layout_marginTop="50dp"
-        android:layout_marginLeft="50dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center"
+        android:gravity="center"
         android:text="Username:"
         android:textSize="20sp"
+        android:layout_marginTop="20dp"
         />
 
     <EditText
         android:id="@+id/username_et"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/username_label"
-        android:layout_marginTop="10dp"
-        android:layout_centerHorizontal="true"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center"
+        android:gravity="center"
         android:hint="Enter Username Here"
         android:textSize="20sp"
         />
@@ -43,23 +49,24 @@
     <TextView
         android:id="@+id/num_questions_label"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/username_et"
-        android:layout_marginTop="50dp"
-        android:layout_marginLeft="50dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center"
+        android:gravity="center"
         android:text="Number of Questions:"
         android:textSize="20sp"
+        android:layout_marginTop="20dp"
         />
 
 
     <LinearLayout
         android:id="@+id/num_questions_ll"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center"
+        android:gravity="center"
         android:orientation="horizontal"
-        android:layout_marginTop="10dp"
-        android:layout_below="@id/num_questions_label"
-        android:layout_centerHorizontal="true"
         >
 
         <RadioGroup
@@ -72,7 +79,7 @@
                 android:id="@+id/num_questions_5_rb"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginRight="10dp"
+                android:layout_marginEnd="10dp"
                 android:text="   5"
                 android:textSize="20sp"
                 />
@@ -97,7 +104,7 @@
                 android:id="@+id/num_questions_custom_rb"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
+                android:layout_marginStart="10dp"
                 android:textSize="20sp"
                 />
         </RadioGroup>
@@ -115,22 +122,23 @@
     <TextView
         android:id="@+id/operators_label"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/num_questions_ll"
-        android:layout_marginTop="50dp"
-        android:layout_marginLeft="50dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center"
+        android:gravity="center"
         android:text="Operators:"
         android:textSize="20sp"
+        android:layout_marginTop="20dp"
         />
 
     <LinearLayout
         android:id="@+id/operators_ll"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center"
+        android:gravity="center"
         android:orientation="horizontal"
-        android:layout_below="@id/operators_label"
-        android:layout_marginTop="10dp"
-        android:layout_centerHorizontal="true"
         >
         <CheckBox
             android:id="@+id/operator_add"
@@ -138,7 +146,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="15dp"
             android:text=" +"
-            android:textSize="40dp"
+            android:textSize="40sp"
             android:checked="true"
             />
         <CheckBox
@@ -147,7 +155,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="15dp"
             android:text=" -"
-            android:textSize="40dp"
+            android:textSize="40sp"
             android:checked="true"
             />
         <CheckBox
@@ -156,7 +164,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="15dp"
             android:text=" *"
-            android:textSize="40dp"
+            android:textSize="40sp"
             android:checked="true"
             />
         <CheckBox
@@ -165,20 +173,22 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="15dp"
             android:text=" /"
-            android:textSize="40dp"
+            android:textSize="40sp"
             android:checked="true"
             />
     </LinearLayout>
 
     <Button
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/operators_ll"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="50dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center"
+        android:gravity="center"
         android:backgroundTint="#409e4c"
         android:text="Start!"
         android:textSize="30sp"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="20dp"
         />
 
-</RelativeLayout>
+</LinearLayout>
