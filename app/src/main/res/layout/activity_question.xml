@@ -24,6 +24,7 @@
             />
 
         <LinearLayout
+            android:id="@+id/chrono_and_lives"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -37,24 +38,25 @@
                 />
 
             <LinearLayout
+                android:id="@+id/hearts"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 >
                 <ImageView
-                    android:id="@+id/heart_one"
+                    android:id="@+id/heart1"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/heart"
                     />
                 <ImageView
-                    android:id="@+id/heart_two"
+                    android:id="@+id/heart2"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/heart"
                     />
                 <ImageView
-                    android:id="@+id/heart_three"
+                    android:id="@+id/heart3"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/heart"
