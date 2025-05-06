@@ -27,12 +27,20 @@ class QuickMath() {
         return score
     }
 
+    fun getNumQuestions() : Int {
+        return amountOfQuestions
+    }
+
     fun getQuestion(i : Int) : String {
         return questions[i]
     }
 
     fun isLost() : Boolean {
         return score == 0
+    }
+
+    fun getNumLives() : Int {
+        return lives
     }
 
     fun deductTimeFromScore(time : Double) {
