@@ -1,5 +1,6 @@
 package com.example.quickmath
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.Chronometer
@@ -20,11 +21,14 @@ class QuestionActivity  : AppCompatActivity() {
     private lateinit var answer_et : EditText
     private lateinit var submit_b : Button
 
+    private var index : Int = 0
+    private var username : String = ""
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        var index : Int = intent.getIntExtra("Question Index", 0)
-        var username : String = intent.getStringExtra("Username")!!
+        index = intent.getIntExtra("Question Index", 0)
+        username = intent.getStringExtra("Username")!!
 
         setContentView(R.layout.activity_question)
 
@@ -39,6 +43,53 @@ class QuestionActivity  : AppCompatActivity() {
 
         question_tv.text = QuickMath.instance.getQuestion(index)
 
+        setHearts()
+
+        // START CHRONOMETER IF NOT ALREADY STARTED
+
+        progress_bar.max = QuickMath.instance.getNumQuestions()
+        progress_bar.progress = index
+
+        submit_b.setOnClickListener{ submitClicked() }
+
+    }
+
+    fun submitClicked() {
+        var answer_s : String = answer_et.text.toString()
+
+        if (answer_s.isEmpty()) return
+
+        if (QuickMath.instance.checkCorrect(index, answer_s.toInt())) {
+            // OPEN NEXT QUESTION/STATS PAGE
+            if (index == QuickMath.instance.getNumQuestions() - 1) {
+                startStatsActivity()
+            } else {
+                startNextQuestionActivity()
+            }
+        } else {
+            // CHECK IS LOST
+            if (QuickMath.instance.isLost()) {
+                startStatsActivity()
+            } else {
+                setHearts()
+            }
+        }
+    }
+
+    fun startStatsActivity() {
+        var intent : Intent = Intent(this, StatsActivity::class.java)
+        intent.putExtra("Username", username)
+        startActivity(intent)
+    }
+
+    fun startNextQuestionActivity() {
+        var intent : Intent = Intent(this, QuestionActivity::class.java)
+        intent.putExtra("Question Index", index + 1)
+        intent.putExtra("Username", username)
+        startActivity(intent)
+    }
+
+    fun setHearts() {
         if (QuickMath.instance.getNumLives() == 2) {
             heart1.visibility = ImageView.INVISIBLE
         }
@@ -46,9 +97,5 @@ class QuestionActivity  : AppCompatActivity() {
             heart1.visibility = ImageView.INVISIBLE
             heart2.visibility = ImageView.INVISIBLE
         }
-
-        progress_bar.max = QuickMath.instance.getNumQuestions()
-        progress_bar.progress = index
-
     }
 }

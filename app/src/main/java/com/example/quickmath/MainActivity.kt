@@ -45,9 +45,9 @@ class MainActivity : AppCompatActivity() {
     fun startButtonClicked() {
         var username : String = username_et.text.toString()
         var custom_num_questions_string : String = num_questions_custom_et.text.toString()
-        if (username.isEmpty() || (num_questions_custom_rb.isChecked && custom_num_questions_string.isEmpty())) {
+        if (username.isEmpty() || (num_questions_custom_rb.isChecked && custom_num_questions_string.isEmpty()))
             return
-        }
+
         var num_questions : Int = getNumQuestions()
         var operators : ArrayList<String> = getOperators()
 
