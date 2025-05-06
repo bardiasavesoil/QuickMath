@@ -1,8 +1,9 @@
 package com.example.quickmath
 
+import java.io.Serializable
 import kotlin.random.Random
 
-class QuickMath {
+class QuickMath : Serializable {
 
     private var score : Int = 1000
     private var pointLossScaleTime : Int = 5
@@ -35,8 +36,8 @@ class QuickMath {
         return score
     }
 
-    fun getQuestions() : ArrayList<String> {
-        return questions
+    fun getQuestion(i : Int) : String {
+        return questions[i]
     }
 
     fun isLost() : Boolean {
@@ -48,9 +49,8 @@ class QuickMath {
         score -= ((avgTime - 0.5) * pointLossScaleTime).toInt()
     }
 
-    fun checkCorrect(question : String, answer : Int) : Boolean {
-        var index : Int = questions.indexOf(question)
-        if (answer == answers[index]) {
+    fun checkCorrect(i : Int, answer : Int) : Boolean {
+        if (answer == answers[i]) {
             return true
         } else {
             lives -= 1
