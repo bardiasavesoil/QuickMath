@@ -23,12 +23,14 @@ class QuestionActivity  : AppCompatActivity() {
 
     private var index : Int = 0
     private var username : String = ""
+    private var elapsed_time : Long = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         index = intent.getIntExtra("Question Index", 0)
         username = intent.getStringExtra("Username")!!
+        elapsed_time = intent.getLongExtra("Time", 0)
 
         setContentView(R.layout.activity_question)
 
@@ -46,6 +48,11 @@ class QuestionActivity  : AppCompatActivity() {
         setHearts()
 
         // START CHRONOMETER IF NOT ALREADY STARTED
+        if (index == 0) {
+            time.start()
+        } else {
+            time.base = elapsed_time
+        }
 
         progress_bar.max = QuickMath.instance.getNumQuestions()
         progress_bar.progress = index
@@ -79,6 +86,7 @@ class QuestionActivity  : AppCompatActivity() {
     fun startStatsActivity() {
         var intent : Intent = Intent(this, StatsActivity::class.java)
         intent.putExtra("Username", username)
+        intent.putExtra("Time", time.base)
         startActivity(intent)
     }
 
@@ -86,6 +94,7 @@ class QuestionActivity  : AppCompatActivity() {
         var intent : Intent = Intent(this, QuestionActivity::class.java)
         intent.putExtra("Question Index", index + 1)
         intent.putExtra("Username", username)
+        intent.putExtra("Time", time.base)
         startActivity(intent)
     }
 
