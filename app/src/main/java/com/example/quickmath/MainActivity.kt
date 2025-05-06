@@ -23,8 +23,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var operator_divide : CheckBox
     private lateinit var start_b : Button
 
-    private lateinit var qm : QuickMath
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -53,11 +51,10 @@ class MainActivity : AppCompatActivity() {
         var num_questions : Int = getNumQuestions()
         var operators : ArrayList<String> = getOperators()
 
-        qm = QuickMath(num_questions, operators)
+        QuickMath.instance.initialize(num_questions, operators)
         var index : Int = 0
 
         var intent : Intent = Intent(this, QuestionActivity::class.java)
-        intent.putExtra("QuickMath", qm)
         intent.putExtra("Question Index", index)
         intent.putExtra("Username", username)
 

@@ -3,7 +3,7 @@ package com.example.quickmath
 import java.io.Serializable
 import kotlin.random.Random
 
-class QuickMath : Serializable {
+class QuickMath() {
 
     private var score : Int = 1000
     private var pointLossScaleTime : Int = 5
@@ -16,17 +16,8 @@ class QuickMath : Serializable {
     private var questions : ArrayList<String> = ArrayList()
     private var answers : ArrayList<Int> = ArrayList()
 
-    constructor() {
-        operators = ArrayList()
-        operators.add(ADD)
-        operators.add(SUBTRACT)
-        operators.add(MULTIPLY)
-        operators.add(DIVIDE)
-        generateQuestions()
-    }
-
     // assumes operators is valid
-    constructor(questions : Int, operators : ArrayList<String>) {
+    fun initialize(questions : Int, operators : ArrayList<String>) {
         amountOfQuestions = questions
         this.operators = operators
         generateQuestions()
@@ -100,5 +91,6 @@ class QuickMath : Serializable {
         const val MULTIPLY : String = "*"
         const val DIVIDE : String = "/"
         const val MAX_LIVES : Int = 3
+        val instance = QuickMath()
     }
 }
