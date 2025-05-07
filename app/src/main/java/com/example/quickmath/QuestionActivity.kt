@@ -47,7 +47,6 @@ class QuestionActivity  : AppCompatActivity() {
 
         setHearts()
 
-        // START CHRONOMETER IF NOT ALREADY STARTED
         if (index == 0) {
             time.start()
         } else {
@@ -69,6 +68,7 @@ class QuestionActivity  : AppCompatActivity() {
         if (QuickMath.instance.checkCorrect(index, answer_s.toInt())) {
             // OPEN NEXT QUESTION/STATS PAGE
             if (index == QuickMath.instance.getNumQuestions() - 1) {
+                QuickMath.instance.deductTimeFromScore(time.base)
                 startStatsActivity()
             } else {
                 startNextQuestionActivity()

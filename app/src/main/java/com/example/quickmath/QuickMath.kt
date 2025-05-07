@@ -43,9 +43,9 @@ class QuickMath() {
         return lives
     }
 
-    fun deductTimeFromScore(time : Double) {
-        var avgTime : Double = time / amountOfQuestions
-        score -= ((avgTime - 0.5) * pointLossScaleTime).toInt()
+    fun deductTimeFromScore(time : Long) {
+        var avgTime : Long = time / amountOfQuestions
+        score -= ((avgTime - 5) * pointLossScaleTime).toInt()
     }
 
     fun checkCorrect(i : Int, answer : Int) : Boolean {
