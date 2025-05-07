@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
+import android.widget.CompoundButton
 import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.RadioGroup
@@ -23,6 +24,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var operator_divide : CheckBox
     private lateinit var start_b : Button
 
+    private var list_of_operators : ArrayList<String> = ArrayList()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -39,17 +42,27 @@ class MainActivity : AppCompatActivity() {
         operator_divide = findViewById(R.id.operator_divide)
         start_b = findViewById(R.id.start_b)
 
+        list_of_operators.add(QuickMath.ADD)
+        list_of_operators.add(QuickMath.SUBTRACT)
+        list_of_operators.add(QuickMath.MULTIPLY)
+        list_of_operators.add(QuickMath.DIVIDE)
+
         start_b.setOnClickListener{ startButtonClicked() }
+
+        var check_box_handler : CheckBoxHandler = CheckBoxHandler()
+        operator_add.setOnCheckedChangeListener(check_box_handler)
     }
 
     fun startButtonClicked() {
         var username : String = username_et.text.toString()
         var custom_num_questions_string : String = num_questions_custom_et.text.toString()
-        if (username.isEmpty() || (num_questions_custom_rb.isChecked && custom_num_questions_string.isEmpty()))
+        if (username.isEmpty()
+            || (num_questions_custom_rb.isChecked && custom_num_questions_string.isEmpty())
+            || list_of_operators.isEmpty())
             return
 
         var num_questions : Int = getNumQuestions()
-        var operators : ArrayList<String> = getOperators()
+        var operators : ArrayList<String> = list_of_operators
 
         QuickMath.instance.initialize(num_questions, operators)
         var index : Int = 0
@@ -73,15 +86,47 @@ class MainActivity : AppCompatActivity() {
         return 10
     }
 
-    fun getOperators() : ArrayList<String> {
-        var operators : ArrayList<String> = ArrayList()
+    inner class CheckBoxHandler : CompoundButton.OnCheckedChangeListener {
+        override fun onCheckedChanged(button: CompoundButton, isChecked: Boolean) {
+            if (isChecked) {
+                if (button.id == R.id.operator_add) {
+                    if (!list_of_operators.contains(QuickMath.ADD)) {
+                        list_of_operators.add(QuickMath.ADD)
+                    }
+                } else if (button.id == R.id.operator_subtract) {
+                    if (!list_of_operators.contains(QuickMath.SUBTRACT)) {
+                        list_of_operators.add(QuickMath.SUBTRACT)
+                    }
+                } else if (button.id == R.id.operator_multiply) {
+                    if (!list_of_operators.contains(QuickMath.MULTIPLY)) {
+                        list_of_operators.add(QuickMath.MULTIPLY)
+                    }
+                } else if (button.id == R.id.operator_divide) {
+                    if (!list_of_operators.contains(QuickMath.DIVIDE)) {
+                        list_of_operators.add(QuickMath.DIVIDE)
+                    }
+                }
+            } else {
+                if (button.id == R.id.operator_add) {
+                    if (list_of_operators.contains(QuickMath.ADD)) {
+                        list_of_operators.remove(QuickMath.ADD)
+                    }
+                } else if (button.id == R.id.operator_subtract) {
+                    if (list_of_operators.contains(QuickMath.SUBTRACT)) {
+                        list_of_operators.remove(QuickMath.SUBTRACT)
+                    }
+                } else if (button.id == R.id.operator_multiply) {
+                    if (list_of_operators.contains(QuickMath.MULTIPLY)) {
+                        list_of_operators.remove(QuickMath.MULTIPLY)
+                    }
+                } else if (button.id == R.id.operator_divide) {
+                    if (list_of_operators.contains(QuickMath.DIVIDE)) {
+                        list_of_operators.remove(QuickMath.DIVIDE)
+                    }
+                }
+            }
+        }
 
-        if (operator_add.isChecked) operators.add(QuickMath.ADD)
-        if (operator_subtract.isChecked) operators.add(QuickMath.SUBTRACT)
-        if (operator_multiply.isChecked) operators.add(QuickMath.MULTIPLY)
-        if (operator_divide.isChecked) operators.add(QuickMath.DIVIDE)
-
-        return operators
     }
 
 
