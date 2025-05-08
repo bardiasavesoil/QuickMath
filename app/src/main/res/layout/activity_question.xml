@@ -111,6 +111,7 @@
         android:gravity="center"
         android:textSize="30sp"
         android:hint="Enter your answer here"
+        android:inputType="numberSigned"
         />
 
     <Button

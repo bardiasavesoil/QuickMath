@@ -12,7 +12,7 @@
         android:layout_weight="2"
         android:layout_gravity="center"
         android:gravity="center"
-        android:text="User: Nimmi"
+        android:text="User: "
         android:textSize="30sp"
         android:layout_marginTop="20dp"
         android:layout_marginBottom="15dp"
@@ -26,7 +26,7 @@
         android:layout_weight="1"
         android:layout_gravity="center"
         android:gravity="center"
-        android:text="Score: 950"
+        android:text="Score: "
         android:textSize="20sp"
         />
 
@@ -37,7 +37,7 @@
         android:layout_weight="1"
         android:layout_gravity="center"
         android:gravity="center"
-        android:text="Total Time: 30s"
+        android:text="Total Time: "
         android:textSize="20sp"
         />
 
@@ -48,7 +48,7 @@
         android:layout_weight="1"
         android:layout_gravity="center"
         android:gravity="center"
-        android:text="Number of Questions: 10"
+        android:text="Number of Questions: "
         android:textSize="20sp"
         />
 
@@ -59,7 +59,7 @@
         android:layout_weight="1"
         android:layout_gravity="center"
         android:gravity="center"
-        android:text="Average Time per Question: 3s"
+        android:text="Average Time per Question: "
         android:textSize="20sp"
         />
 
@@ -70,7 +70,7 @@
         android:layout_weight="1"
         android:layout_gravity="center"
         android:gravity="center"
-        android:text="Lives Left: 3"
+        android:text="Lives Left: "
         android:textSize="20sp"
         />
 
@@ -81,7 +81,7 @@
         android:layout_weight="1"
         android:layout_gravity="center"
         android:gravity="center"
-        android:text="Best Score: 1000"
+        android:text="Best Score: "
         android:textSize="20sp"
         android:layout_marginTop="10dp"
         />

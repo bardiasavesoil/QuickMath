@@ -2,6 +2,7 @@ package com.example.quickmath
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -38,7 +39,7 @@ class StatsActivity : AppCompatActivity() {
         setContentView(R.layout.activity_stats)
 
         username = intent.getStringExtra("Username")!!
-        elapsed_time = intent.getLongExtra("Time", 0)
+        elapsed_time = SystemClock.elapsedRealtime() - intent.getLongExtra("Time", 0)
 
         username_tv = findViewById(R.id.username_tv)
         score_tv = findViewById(R.id.score_tv)

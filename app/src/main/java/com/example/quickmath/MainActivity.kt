@@ -2,6 +2,7 @@ package com.example.quickmath
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.CompoundButton
@@ -51,6 +52,9 @@ class MainActivity : AppCompatActivity() {
 
         var check_box_handler : CheckBoxHandler = CheckBoxHandler()
         operator_add.setOnCheckedChangeListener(check_box_handler)
+        operator_subtract.setOnCheckedChangeListener(check_box_handler)
+        operator_multiply.setOnCheckedChangeListener(check_box_handler)
+        operator_divide.setOnCheckedChangeListener(check_box_handler)
     }
 
     fun startButtonClicked() {
@@ -62,14 +66,15 @@ class MainActivity : AppCompatActivity() {
             return
 
         var num_questions : Int = getNumQuestions()
-        var operators : ArrayList<String> = list_of_operators
 
-        QuickMath.instance.initialize(num_questions, operators)
+        Log.w("MainActivity", "Final Operators: " + list_of_operators.toString())
+        QuickMath.instance.initialize(num_questions, list_of_operators)
         var index : Int = 0
 
         var intent : Intent = Intent(this, QuestionActivity::class.java)
         intent.putExtra("Question Index", index)
         intent.putExtra("Username", username)
+        intent.putExtra("Time", 0)
 
         startActivity(intent)
     }

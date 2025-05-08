@@ -20,15 +20,15 @@ class QuickMath() {
     fun initialize(questions : Int, operators : ArrayList<String>) {
         amountOfQuestions = questions
         this.operators = operators
-        generateQuestions()
-        lives = MAX_LIVES
-        score = 1000
+        reset()
     }
 
     fun reset() {
-        generateQuestions()
+        questions = ArrayList()
+        answers = ArrayList()
         score = 1000
         lives = MAX_LIVES
+        generateQuestions()
     }
 
     fun getScore() : Int {
@@ -56,7 +56,7 @@ class QuickMath() {
     }
 
     fun deductTimeFromScore(time : Long) {
-        var avgTime : Long = time / amountOfQuestions
+        var avgTime : Long = (time / amountOfQuestions) / 1000
         score -= ((avgTime - 5) * pointLossScaleTime).toInt()
     }
 

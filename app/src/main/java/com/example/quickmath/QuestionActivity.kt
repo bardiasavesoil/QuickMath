@@ -2,6 +2,8 @@ package com.example.quickmath
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
+import android.util.Log
 import android.widget.Button
 import android.widget.Chronometer
 import android.widget.EditText
@@ -23,14 +25,14 @@ class QuestionActivity  : AppCompatActivity() {
 
     private var index : Int = 0
     private var username : String = ""
-    private var elapsed_time : Long = 0
+    private var time_base : Long = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         index = intent.getIntExtra("Question Index", 0)
         username = intent.getStringExtra("Username")!!
-        elapsed_time = intent.getLongExtra("Time", 0)
+        time_base = intent.getLongExtra("Time", 0)
 
         setContentView(R.layout.activity_question)
 
@@ -47,11 +49,10 @@ class QuestionActivity  : AppCompatActivity() {
 
         setHearts()
 
-        if (index == 0) {
-            time.start()
-        } else {
-            time.base = elapsed_time
+        if (index != 0) {
+            time.base = time_base
         }
+        time.start()
 
         progress_bar.max = QuickMath.instance.getNumQuestions()
         progress_bar.progress = index
@@ -65,10 +66,12 @@ class QuestionActivity  : AppCompatActivity() {
 
         if (answer_s.isEmpty()) return
 
+        var elapsed_time : Long = SystemClock.elapsedRealtime() - time.base
+        Log.w("MainActivity", "Elapsed Time: " + elapsed_time + "ms = " + (elapsed_time / 1000.0) + "s")
         if (QuickMath.instance.checkCorrect(index, answer_s.toInt())) {
             // OPEN NEXT QUESTION/STATS PAGE
             if (index == QuickMath.instance.getNumQuestions() - 1) {
-                QuickMath.instance.deductTimeFromScore(time.base)
+                QuickMath.instance.deductTimeFromScore(elapsed_time)
                 startStatsActivity()
             } else {
                 startNextQuestionActivity()
@@ -99,12 +102,20 @@ class QuestionActivity  : AppCompatActivity() {
     }
 
     fun setHearts() {
+        if (QuickMath.instance.getNumLives() == 3) {
+            heart1.setImageResource(R.drawable.heart)
+            heart2.setImageResource(R.drawable.heart)
+            heart3.setImageResource(R.drawable.heart)
+        }
         if (QuickMath.instance.getNumLives() == 2) {
-            heart1.visibility = ImageView.INVISIBLE
+            heart1.setImageResource(R.drawable.lost_heart)
+            heart2.setImageResource(R.drawable.heart)
+            heart3.setImageResource(R.drawable.heart)
         }
         if (QuickMath.instance.getNumLives() == 1) {
-            heart1.visibility = ImageView.INVISIBLE
-            heart2.visibility = ImageView.INVISIBLE
+            heart1.setImageResource(R.drawable.lost_heart)
+            heart2.setImageResource(R.drawable.lost_heart)
+            heart3.setImageResource(R.drawable.heart)
         }
     }
 }
