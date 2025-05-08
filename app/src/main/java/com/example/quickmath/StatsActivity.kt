@@ -1,11 +1,107 @@
 package com.example.quickmath
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
 class StatsActivity : AppCompatActivity() {
+
+    private lateinit var username_tv : TextView
+    private lateinit var score_tv : TextView
+    private lateinit var total_time_tv : TextView
+    private lateinit var num_questions_tv : TextView
+    private lateinit var avg_time_tv : TextView
+    private lateinit var lives_left_tv : TextView
+    private lateinit var best_score_tv : TextView
+    private lateinit var leaderboard_r1_name_tv : TextView
+    private lateinit var leaderboard_r1_score_tv : TextView
+    private lateinit var leaderboard_r2_name_tv : TextView
+    private lateinit var leaderboard_r2_score_tv : TextView
+    private lateinit var leaderboard_r3_name_tv : TextView
+    private lateinit var leaderboard_r3_score_tv : TextView
+    private lateinit var leaderboard_r4_name_tv : TextView
+    private lateinit var leaderboard_r4_score_tv : TextView
+    private lateinit var leaderboard_r5_name_tv : TextView
+    private lateinit var leaderboard_r5_score_tv : TextView
+
+    private lateinit var send_results_b : Button
+    private lateinit var back_home_b : Button
+    private lateinit var try_again_b : Button
+
+    private var username : String = ""
+    private var elapsed_time : Long = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_stats)
+
+        username = intent.getStringExtra("Username")!!
+        elapsed_time = intent.getLongExtra("Time", 0)
+
+        username_tv = findViewById(R.id.username_tv)
+        score_tv = findViewById(R.id.score_tv)
+        total_time_tv = findViewById(R.id.total_time_tv)
+        num_questions_tv = findViewById(R.id.num_questions_tv)
+        avg_time_tv = findViewById(R.id.avg_time_tv)
+        lives_left_tv = findViewById(R.id.lives_left_tv)
+        best_score_tv = findViewById(R.id.best_score_tv)
+        leaderboard_r1_name_tv = findViewById(R.id.leaderboard_r1_name_tv)
+        leaderboard_r1_score_tv = findViewById(R.id.leaderboard_r1_score_tv)
+        leaderboard_r2_name_tv = findViewById(R.id.leaderboard_r2_name_tv)
+        leaderboard_r2_score_tv = findViewById(R.id.leaderboard_r2_score_tv)
+        leaderboard_r3_name_tv = findViewById(R.id.leaderboard_r3_name_tv)
+        leaderboard_r3_score_tv = findViewById(R.id.leaderboard_r3_score_tv)
+        leaderboard_r4_name_tv = findViewById(R.id.leaderboard_r4_name_tv)
+        leaderboard_r4_score_tv = findViewById(R.id.leaderboard_r4_score_tv)
+        leaderboard_r5_name_tv = findViewById(R.id.leaderboard_r5_name_tv)
+        leaderboard_r5_score_tv = findViewById(R.id.leaderboard_r5_score_tv)
+
+        send_results_b = findViewById(R.id.send_results_b)
+        back_home_b = findViewById(R.id.back_home_b)
+        try_again_b = findViewById(R.id.try_again_b)
+
+        setTextFields()
+        setBestScoreTextField()
+        setLeaderboardTextFields()
+
+        // TODO: SET EMAIL FUNCTIONALITY
+        send_results_b.setOnClickListener{ }
+
+        back_home_b.setOnClickListener{ startMainActivity() }
+        try_again_b.setOnClickListener{ startQuestionActivity() }
+    }
+
+    fun setTextFields() {
+        username_tv.text = "User: " + username
+        score_tv.text = "Score: " + QuickMath.instance.getScore()
+        total_time_tv.text = "Total Time: " + (elapsed_time / 1000.0) + "s"
+        num_questions_tv.text = "Number of Questions: " + QuickMath.instance.getNumQuestions()
+        avg_time_tv.text = "Average Time per Question: " + (QuickMath.instance.getAvgTimePerQuestion(elapsed_time) / 1000.0) + "s"
+        lives_left_tv.text = "Lives Left: " + QuickMath.instance.getNumLives()
+    }
+
+    // TODO: LOCAL PERSISTENT DATA ACCESS
+    fun setBestScoreTextField() {
+
+    }
+
+    // TODO: REMOTE PERSISTENT DATA ACCESS
+    fun setLeaderboardTextFields() {
+
+    }
+
+    fun startMainActivity() {
+        var intent : Intent = Intent(this, MainActivity::class.java)
+        startActivity(intent)
+    }
+
+    fun startQuestionActivity() {
+        QuickMath.instance.reset()
+        var intent : Intent = Intent(this, QuestionActivity::class.java)
+        intent.putExtra("Question Index", 0)
+        intent.putExtra("Username", username)
+        startActivity(intent)
     }
 }

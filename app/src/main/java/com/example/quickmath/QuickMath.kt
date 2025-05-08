@@ -21,6 +21,14 @@ class QuickMath() {
         amountOfQuestions = questions
         this.operators = operators
         generateQuestions()
+        lives = MAX_LIVES
+        score = 1000
+    }
+
+    fun reset() {
+        generateQuestions()
+        score = 1000
+        lives = MAX_LIVES
     }
 
     fun getScore() : Int {
@@ -41,6 +49,10 @@ class QuickMath() {
 
     fun getNumLives() : Int {
         return lives
+    }
+
+    fun getAvgTimePerQuestion(time : Long) : Long {
+        return time / amountOfQuestions
     }
 
     fun deductTimeFromScore(time : Long) {
