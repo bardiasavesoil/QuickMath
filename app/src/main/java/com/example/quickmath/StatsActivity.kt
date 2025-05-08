@@ -85,7 +85,17 @@ class StatsActivity : AppCompatActivity() {
 
     // TODO: LOCAL PERSISTENT DATA ACCESS
     fun setBestScoreTextField() {
+        val prefs = getSharedPreferences("quick_math_prefs", MODE_PRIVATE)
+        val key = "best_score_$username"
+        val curr = QuickMath.instance.getScore()
+        val stored = prefs.getInt(key, -1)
 
+        if (curr > stored) {                     
+            prefs.edit().putInt(key, curr).apply()
+            best_score_tv.text = "New Best Score!: $curr"
+        } else {
+            best_score_tv.text = "Best Score: $stored"
+        }
     }
 
     // TODO: REMOTE PERSISTENT DATA ACCESS
