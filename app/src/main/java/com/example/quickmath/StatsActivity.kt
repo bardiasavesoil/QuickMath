@@ -67,9 +67,7 @@ class StatsActivity : AppCompatActivity() {
         setBestScoreTextField()
         setLeaderboardTextFields()
 
-        // TODO: SET EMAIL FUNCTIONALITY
-        send_results_b.setOnClickListener{ }
-
+        send_results_b.setOnClickListener{ sendResults() }
         back_home_b.setOnClickListener{ startMainActivity() }
         try_again_b.setOnClickListener{ startQuestionActivity() }
     }
@@ -101,6 +99,27 @@ class StatsActivity : AppCompatActivity() {
     // TODO: REMOTE PERSISTENT DATA ACCESS
     fun setLeaderboardTextFields() {
 
+    }
+
+    private fun sendResults() {
+        val messageComponentViews = listOf(
+            username_tv,
+            score_tv,
+            total_time_tv,
+            num_questions_tv,
+            avg_time_tv,
+            lives_left_tv,
+            best_score_tv
+        )
+        val message = messageComponentViews.joinToString(separator = "\n") { it.text }
+        val sendIntent = Intent().apply {
+            action = Intent.ACTION_SEND
+            putExtra(Intent.EXTRA_TEXT, message)
+            putExtra(Intent.EXTRA_SUBJECT, "Quick Math results")
+            type = "text/plain"
+        }
+        val shareIntent = Intent.createChooser(sendIntent, null)
+        startActivity(shareIntent)
     }
 
     fun startMainActivity() {
