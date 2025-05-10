@@ -75,7 +75,9 @@ class QuestionActivity  : AppCompatActivity() {
 
         MobileAds.setRequestConfiguration(config)
 
-        MobileAds.initialize(this){}
+        // this is not strictly necessary, and
+        // can cause the application to become unresponsive for a few seconds
+        //MobileAds.initialize(this){}
 
         adLayout = findViewById(R.id.ad_view)
         adView = AdView(this).apply{
