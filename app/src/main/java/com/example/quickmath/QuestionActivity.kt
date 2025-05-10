@@ -75,10 +75,6 @@ class QuestionActivity  : AppCompatActivity() {
 
         MobileAds.setRequestConfiguration(config)
 
-        // this is not strictly necessary, and
-        // can cause the application to become unresponsive for a few seconds
-        //MobileAds.initialize(this){}
-
         adLayout = findViewById(R.id.ad_view)
         adView = AdView(this).apply{
             setAdSize(AdSize.BANNER)
@@ -91,8 +87,12 @@ class QuestionActivity  : AppCompatActivity() {
             .addKeyword("learning")
             .build()
 
-        adView?.loadAd(adRequest)
-
+        Thread {
+            MobileAds.initialize(this){}
+            runOnUiThread {
+                adView?.loadAd(adRequest)
+            }
+        }.start()
     }
 
     fun submitClicked() {
