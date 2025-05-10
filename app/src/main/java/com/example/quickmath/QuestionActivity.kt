@@ -8,9 +8,15 @@ import android.widget.Button
 import android.widget.Chronometer
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
 
 class QuestionActivity  : AppCompatActivity() {
 
@@ -22,6 +28,10 @@ class QuestionActivity  : AppCompatActivity() {
     private lateinit var question_tv : TextView
     private lateinit var answer_et : EditText
     private lateinit var submit_b : Button
+    private lateinit var adLayout : LinearLayout
+    private lateinit var adRequest : AdRequest
+    private lateinit var config : RequestConfiguration
+    private var adView : AdView? = null
 
     private var index : Int = 0
     private var username : String = ""
@@ -58,6 +68,28 @@ class QuestionActivity  : AppCompatActivity() {
         progress_bar.progress = index
 
         submit_b.setOnClickListener{ submitClicked() }
+
+        config = RequestConfiguration.Builder()
+            .setTestDeviceIds(listOf(AdRequest.DEVICE_ID_EMULATOR))
+            .build()
+
+        MobileAds.setRequestConfiguration(config)
+
+        MobileAds.initialize(this){}
+
+        adLayout = findViewById(R.id.ad_view)
+        adView = AdView(this).apply{
+            setAdSize(AdSize.BANNER)
+            adUnitId = "ca-app-pub-3940256099942544/6300978111"
+        }
+        adLayout.addView(adView)
+
+        adRequest = AdRequest.Builder()
+            .addKeyword("math")
+            .addKeyword("learning")
+            .build()
+
+        adView?.loadAd(adRequest)
 
     }
 
@@ -117,5 +149,20 @@ class QuestionActivity  : AppCompatActivity() {
             heart2.setImageResource(R.drawable.lost_heart)
             heart3.setImageResource(R.drawable.heart)
         }
+    }
+
+    override fun onPause(){
+        adView?.pause()
+        super.onPause()
+    }
+
+    override fun onDestroy(){
+        adView?.destroy()
+        super.onDestroy()
+    }
+
+    override fun onResume(){
+        super.onResume()
+        adView?.resume()
     }
 }
