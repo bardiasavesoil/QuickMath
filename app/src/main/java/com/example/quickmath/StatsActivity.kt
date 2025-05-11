@@ -98,7 +98,43 @@ class StatsActivity : AppCompatActivity() {
 
     // TODO: REMOTE PERSISTENT DATA ACCESS
     fun setLeaderboardTextFields() {
+        val database = FirebaseFirestore.getInstance()
+        val userDoc = leaderboardRef.document(username)
+        val leaderboardRef = database.collection("leaderboard")
 
+        userDoc.get()
+            .continueWithTask { task ->
+                val remoteBest = task.result?.getLong("score")?.toInt() ?: -1
+                if (storedBestScore > remoteBest) {
+                    userDoc.set(hashMapOf("score" to storedBestScore))
+                        .continueWithTask {
+                            leaderboardRef.orderBy("score", Query.Direction.DESCENDING).limit(5).get()
+                        }
+                } else {
+                    leaderboardRef.orderBy("score", Query.Direction.DESCENDING).limit(5).get()
+                }
+            }
+            .addOnSuccessListener { res -> val nameViews = arrayOf(leaderboard_r1_name_tv, leaderboard_r2_name_tv,
+                leaderboard_r3_name_tv,
+                leaderboard_r4_name_tv,
+                leaderboard_r5_name_tv
+            )
+                val scoreViews = arrayOf(leaderboard_r1_score_tv, leaderboard_r2_score_tv, 
+                    leaderboard_r3_score_tv,
+                    leaderboard_r4_score_tv,
+                    leaderboard_r5_score_tv
+                )
+                for (i in 0 until 5) {
+                    nameViews[i].text = ""
+                    scoreViews[i].text = ""
+                }
+                for ((idx, doc) in res.withIndex()) {
+                    if (idx >= 5) break
+                    nameViews[idx].text = doc.id
+                    scoreViews[idx].text = doc.getLong("score")?.toString() ?: ""
+                }
+            }
+            .addOnFailureListener { e -> e.printStackTrace() }
     }
 
     private fun sendResults() {
