@@ -104,8 +104,8 @@ class StatsActivity : AppCompatActivity() {
     // TODO: REMOTE PERSISTENT DATA ACCESS
     fun setLeaderboardTextFields() {
         val database = FirebaseFirestore.getInstance()
-        val userDoc = leaderboardRef.document(username)
         val leaderboardRef = database.collection("leaderboard")
+        val userDoc = leaderboardRef.document(username)
 
         userDoc.get()
             .continueWithTask { task ->
