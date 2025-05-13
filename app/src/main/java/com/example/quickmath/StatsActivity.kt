@@ -6,6 +6,8 @@ import android.os.SystemClock
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Query
 
 class StatsActivity : AppCompatActivity() {
 
@@ -33,6 +35,8 @@ class StatsActivity : AppCompatActivity() {
 
     private var username : String = ""
     private var elapsed_time : Long = 0
+
+    private var storedBestScore: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -86,14 +90,15 @@ class StatsActivity : AppCompatActivity() {
         val prefs = getSharedPreferences("quick_math_prefs", MODE_PRIVATE)
         val key = "best_score_$username"
         val curr = QuickMath.instance.getScore()
-        val stored = prefs.getInt(key, -1)
+        val prev = prefs.getInt(key, -1)
 
-        if (curr > stored) {                     
+        storedBestScore = if (curr > prev) {
             prefs.edit().putInt(key, curr).apply()
-            best_score_tv.text = "New Best Score!: $curr"
+            curr
         } else {
-            best_score_tv.text = "Best Score: $stored"
+            prev
         }
+        best_score_tv.text = "Best Score: $storedBestScore"
     }
 
     // TODO: REMOTE PERSISTENT DATA ACCESS
